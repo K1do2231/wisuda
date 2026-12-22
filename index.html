@@ -61,6 +61,23 @@
   [data-edit]:hover{background:rgba(255,250,240,.6)}
   [data-edit]:focus{border-bottom-color:var(--soft);background:#fff8ec;padding:2px 6px;margin:-2px -6px}
 
+  /* ===== Login gate ===== */
+  body.on-login .nav-links{display:none}
+  .login-wrap{min-height:64vh;display:flex;align-items:center;justify-content:center;padding:26px 0}
+  .login-card{position:relative;background:var(--card);border:1px solid var(--line);border-radius:20px;box-shadow:var(--shadow);padding:40px 30px 30px;max-width:430px;width:100%;text-align:center}
+  .login-card .tape{position:absolute;top:-13px;left:50%;transform:translateX(-50%) rotate(-4deg);width:110px;height:28px;background:rgba(190,140,90,.34)}
+  .lock-badge{width:64px;height:64px;margin:0 auto 12px;border-radius:50%;background:rgba(169,113,61,.14);display:flex;align-items:center;justify-content:center;font-size:1.7rem}
+  .login-title{font-family:'Playfair Display',serif;color:var(--brown);font-size:1.55rem;margin:6px 0 10px}
+  .login-sub{font-size:.88rem;color:#6b4a2c;margin-bottom:14px}
+  .login-card label{display:block;text-align:left;font-size:.76rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--accent);margin:12px 0 6px}
+  .login-card input{width:100%;padding:12px 14px;border:1px solid var(--soft);border-radius:12px;background:#fffaf0;font:inherit;color:var(--ink)}
+  .login-card input:focus{outline:2px solid var(--accent);border-color:var(--accent)}
+  .login-error{color:#9c3f2e;font-size:.82rem;margin-top:10px}
+  .login-btn{width:100%;justify-content:center;margin-top:18px}
+  @keyframes shake{10%,90%{transform:translateX(-2px)}20%,80%{transform:translateX(3px)}30%,50%,70%{transform:translateX(-5px)}40%,60%{transform:translateX(5px)}}
+  .shake{animation:shake .45s}
+  .greet{font-family:'Caveat',cursive;font-size:1.35rem;color:var(--accent);margin-bottom:2px}
+
   /* ===== Cover ===== */
   .hero{display:grid;grid-template-columns:1.15fr .85fr;gap:clamp(24px,4vw,52px);align-items:center;padding-top:clamp(10px,3vw,30px)}
   .kicker{font-family:'Caveat',cursive;font-size:1.4rem;color:var(--accent);margin-bottom:6px}
@@ -160,12 +177,34 @@
 
 <main>
 
+<!-- ============ VIEW: LOGIN ============ -->
+<section id="view-login" class="view">
+  <div class="login-wrap">
+    <div class="login-card">
+      <span class="tape"></span>
+      <div class="lock-badge">🔒</div>
+      <div class="kicker">Sebuah kejutan kecil menunggu…</div>
+      <h2 class="login-title">Buka Halaman Kenangan</h2>
+      <p class="login-sub">Halaman ini khusus untuk orang terkasih. Masukkan nama panggilan dan kata sandi untuk melihat perjalanan Natasya sampai wisuda.</p>
+      <form id="loginForm">
+        <label for="inName">Nama kesayangan Dariku</label>
+        <input id="inName" type="text" placeholder="Contoh... Sayangku" autocomplete="off">
+        <label for="inPass">Nama orang yang sayang kamu</label>
+        <input id="inPass" type="text" placeholder="Contoh... Riza" autocomplete="current-password">
+        <p id="loginError" class="login-error" hidden>Kata sandi salah, coba lagi ya 🤍</p>
+        <button class="btn btn-primary login-btn" type="submit">Buka Kenangan 💛</button>
+      </form>
+    </div>
+  </div>
+</section>
+
 <!-- ============ VIEW: COVER ============ -->
 <section id="view-cover" class="view active">
   <div class="hero">
     <div>
-      <div class="kicker">Sebuah cerita spesial untuk…</div>
-      <h1 class="title">Selamat Wisuda,<br><span class="name" data-edit="name" data-fallback="Natasya Aulia Choirun Nisa">Natasya Aulia Choirun Nisa</span> 🎓</h1>
+      <div id="greet" class="greet" hidden></div>
+      <div class="kicker">Sebuah cerita spesial untuk yang baru dapat gelar sarjana.... </sarjana></div>
+      <h1 class="title">HAPPY GRADUATION BBY,<br><span class="name" data-edit="name" data-fallback="Natasya Aulia Choirun Nisa">Natasya Aulia Choirun Nisa</span> 🎓</h1>
       <p class="subtitle">Aku sebagai saksi perjalanamu sampai km bisa di titik ini. Aku sendiri yang menyaksikan gimana km berjuang dan juga berdoa untuk bisa menyandang gelar sarjana. Aku bangga sama km, Sayangkuu... </p>
       <div class="info-card">
         <div class="info-row"><span class="lbl">Universitas</span><span class="val" data-edit="uni" data-fallback="Universitas Muhammadiyah Surakarta">Universitas Muhammadiyah Surakarta</span></div>
@@ -398,11 +437,11 @@
   <div class="closing">
     <span class="kicker">Penutup dari hati</span>
     <div class="quote" data-edit="quote" data-fallback="Setiap lembar skripsi yang kau tulis, setiap malam yang kau lewati, dan setiap kali kau hampir menyerah lalu bangkit lagi — itulah bukti bahwa kamu memang sampai di garis finish.">Setiap lembar skripsi yang kau tulis, setiap malam yang kau lewati, dan setiap kali kau hampir menyerah lalu bangkit lagi — itulah bukti bahwa kamu memang layak sampai di garis finish.</div>
-    <div class="quote-author" data-edit="quoteAuthor" data-fallback="— Selamat wisuda, bangga dengan segala pencapaianmu">— Selamat wisuda, bangga dengan segala pencapaianmu</div>
+    <div class="quote-author" data-edit="quoteAuthor" data-fallback="— Selamat wisuda, bangga dengan segala pencapaianmu">— Selamat wisuda Bby, Aku bangga dengan segala pencapaianmu — </div>
 
     <div class="message-card">
-      <span class="lbl">Pesan untuknya (ketuk untuk menulis sendiri)</span>
-      <p data-edit="closingMsg" data-fallback="Selamat ya, calon sarjana! Aku melihat sendiri bagaimana kamu berjuang dari awal sampai akhir, dan aku sangat bangga. Ini bukan akhir dari segalanya, tapi awal dari babak baru yang lebih besar. Terima kasih sudah bekerja sekeras ini — aku akan terus mendampingi langkahmu berikutnya. I love you, wisudawan terbaikku 💛">Selamat ya, Natasya Aulia Chairun Nisa, S.Fis.! ASIIKKKK SARJANAAA🥳🥳🥳 Aku melihat sendiri bagaimana kamu berjuang dari awal sampai akhir, dan aku sangat bangga. Ini bukan akhir dari segalanya, tapi awal dari babak baru yang lebih besar. Terima kasih sudah bekerja sekeras ini — aku akan terus mendampingi langkahmu berikutnya. I love you, wisudawaTI terbaikku 💛</p>
+      <span class="lbl">Pesan untukn Ica</span>
+      <p data-edit="closingMsg" data-fallback="Selamat ya, calon sarjana! Aku melihat sendiri bagaimana kamu berjuang dari awal sampai akhir, dan aku sangat bangga. Ini bukan akhir dari segalanya, tapi awal dari babak baru yang lebih besar. Terima kasih sudah bekerja sekeras ini — aku akan terus mendampingi langkahmu berikutnya. I love you, wisudawan terbaikku 💛">Selamat ya, Natasya Aulia Choirun Nisa, S.Fis.! ASIIKKKK SARJANAAA🥳🥳🥳 Aku melihat sendiri bagaimana kamu berjuang dari awal sampai akhir, dan aku sangat bangga. Ini bukan akhir dari segalanya, tapi awal dari babak baru yang lebih besar. Terima kasih sudah bekerja sekeras ini — aku akan terus mendampingi langkahmu berikutnya. I love you, wisudawati terbaikku 💛</p>
     </div>
 
     <div class="big-photo">
@@ -418,18 +457,57 @@
 
 </main>
 
-
 <script>
+/* ---------- Gerbang login ---------- */
+const AUTH_KEY = 'wisuda_authed';
+const NAME_KEY  = 'wisuda_visitor_name';
+/* >>> Ubah kata sandi halaman di baris ini (bebas, mis. tanggal atau nama panggilan) <<< */
+const PASSWORD  = 'Riza';
+const authed = () => localStorage.getItem(AUTH_KEY) === '1';
+
 /* ---------- Router hash ---------- */
-const routes = ['cover','perjalanan','penutup'];
+const routes = ['login','cover','perjalanan','penutup'];
 function route(){
   let r = (location.hash || '#/').replace(/^#\/?/,'');
   if(!routes.includes(r)) r = 'cover';
+  if(r !== 'login' && !authed()) r = 'login';
+  if(r === 'login' && authed()) r = 'cover';
+  document.body.classList.toggle('on-login', r === 'login');
   document.querySelectorAll('.view').forEach(v => v.classList.toggle('active', v.id === 'view-' + r));
   document.querySelectorAll('.nav-links a').forEach(a => a.classList.toggle('active', a.dataset.route === r));
   window.scrollTo({top:0});
 }
 window.addEventListener('hashchange', route);
+
+/* ---------- Form login ---------- */
+document.getElementById('loginForm').addEventListener('submit', e => {
+  e.preventDefault();
+  const name = document.getElementById('inName').value.trim();
+  const pw   = document.getElementById('inPass').value;
+  if(pw === PASSWORD){
+    localStorage.setItem(AUTH_KEY, '1');
+    if(name) localStorage.setItem(NAME_KEY, name);
+    location.hash = '#/';
+  } else {
+    const card = document.querySelector('.login-card');
+    card.classList.remove('shake'); void card.offsetWidth; card.classList.add('shake');
+    document.getElementById('loginError').hidden = false;
+    document.getElementById('inPass').value = '';
+    document.getElementById('inPass').focus();
+  }
+});
+
+/* Sapaan nama di cover */
+const greet = document.getElementById('greet');
+const visitorName = localStorage.getItem(NAME_KEY);
+if(visitorName){ greet.hidden = false; greet.textContent = 'Halo, ' + visitorName + ' — selamat datang 💛'; }
+
+/* Keluar / ganti pengunjung */
+document.getElementById('logoutBtn').addEventListener('click', () => {
+  localStorage.removeItem(AUTH_KEY);
+  location.hash = '#/login';
+});
+
 route();
 
 /* ---------- Foto: upload klik & simpan lokal ---------- */
@@ -486,7 +564,8 @@ document.querySelectorAll('[data-edit]').forEach(el => {
 });
 
 /* ---------- Reset ---------- */
-document.getElementById('resetBtn').addEventListener('click', () => {
+const resetBtn = document.getElementById('resetBtn');
+if(resetBtn) resetBtn.addEventListener('click', () => {
   if(!confirm('Hapus semua foto dan teks hasil edit di perangkat ini?')) return;
   localStorage.removeItem(PHOTO_KEY);
   document.querySelectorAll('.photo-slot').forEach(s => renderSlot(s, s.dataset.id));
