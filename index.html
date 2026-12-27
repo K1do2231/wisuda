@@ -458,33 +458,18 @@
 </main>
 
 <script>
-/* ---------- Gerbang login ---------- */
-//const AUTH_KEY = 'wisuda_authed';
-//const NAME_KEY  = 'wisuda_visitor_name';
-/* >>> Ubah kata sandi halaman di baris ini (bebas, mis. tanggal atau nama panggilan) <<< */
-//const PASSWORD  = 'Riza';
-//const authed = () => localStorage.getItem(AUTH_KEY) === '1';
+
 /* ---------- Gerbang login (selalu minta login saat pertama buka) ---------- */
 const AUTH_KEY = 'wisuda_authed';
 const NAME_KEY = 'wisuda_visitor_name';
 const PASSWORD = 'Riza';
 
 // Reset status login setiap kali dokumen dimuat ulang
-sessionStorage.removeItem(AUTH_KEY, '1');
+sessionStorage.removeItem(AUTH_KEY);
 const authed = () => sessionStorage.getItem(AUTH_KEY) === '1';
 
 /* ---------- Router hash ---------- */
 const routes = ['login','cover','perjalanan','penutup'];
-//function route(){
- // let r = (location.hash || '#/').replace(/^#\/?/,'');
-  //if(!routes.includes(r)) r = 'cover';
-  //if(r !== 'login' && !authed()) r = 'login';
-  //if(r === 'login' && authed()) r = 'cover';
-  //document.body.classList.toggle('on-login', r === 'login');
-  //document.querySelectorAll('.view').forEach(v => v.classList.toggle('active', v.id === 'view-' + r));
-  //document.querySelectorAll('.nav-links a').forEach(a => a.classList.toggle('active', a.dataset.route === r));
-  //window.scrollTo({top:0});
-//}
 function route(){
   let r = (location.hash || '').replace(/^#\/?/,'');
   if(!authed()){
@@ -498,18 +483,25 @@ function route(){
   document.querySelectorAll('.nav-links a').forEach(a => a.classList.toggle('active', a.dataset.route === r));
   window.scrollTo({top:0});
 }
-  
+
 window.addEventListener('hashchange', route);
 
 /* ---------- Form login ---------- */
 document.getElementById('loginForm').addEventListener('submit', e => {
   e.preventDefault();
   const name = document.getElementById('inName').value.trim();
-  const pw   = document.getElementById('inPass').value;
+  const pw   = document.getElementById('inPass').value.trim();
   if(pw === PASSWORD){
-    localStorage.setItem(AUTH_KEY, '1');
+    sessionStorage.setItem(AUTH_KEY, '1');
     if(name) localStorage.setItem(NAME_KEY, name);
+    const greetEl = document.getElementById('greet');
+    const savedName = localStorage.getItem(NAME_KEY);
+    if(greetEl && savedName){
+      greetEl.hidden = false;
+      greetEl.textContent = 'Halo, ' + savedName + ' — selamat datang 💛';
+    }
     location.hash = '#/';
+    route();
   } else {
     const card = document.querySelector('.login-card');
     card.classList.remove('shake'); void card.offsetWidth; card.classList.add('shake');
@@ -524,14 +516,19 @@ const greet = document.getElementById('greet');
 const visitorName = localStorage.getItem(NAME_KEY);
 if(visitorName){ greet.hidden = false; greet.textContent = 'Halo, ' + visitorName + ' — selamat datang 💛'; }
 
-/* Keluar / ganti pengunjung */
-document.getElementById('logoutBtn').addEventListener('click', () => {
-  localStorage.removeItem(AUTH_KEY);
-  location.hash = '#/login';
-});
+/* Keluar / ganti pengunjung (aman jika tombol belum ada) */
+const logoutBtn = document.getElementById('logoutBtn');
+if(logoutBtn){
+  logoutBtn.addEventListener('click', () => {
+    sessionStorage.removeItem(AUTH_KEY);
+    localStorage.removeItem(AUTH_KEY);
+    location.hash = '#/login';
+    route();
+  });
+}
 
 route();
-
+  
 /* ---------- Foto: upload klik & simpan lokal ---------- */
 const PHOTO_KEY = 'wisuda_photos_v1';
 const loadPhotos = () => { try { return JSON.parse(localStorage.getItem(PHOTO_KEY)) || {}; } catch(e){ return {}; } };
