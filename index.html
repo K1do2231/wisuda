@@ -470,21 +470,35 @@ const NAME_KEY = 'wisuda_visitor_name';
 const PASSWORD = 'Riza';
 
 // Reset status login setiap kali dokumen dimuat ulang
-sessionStorage.removeItem(AUTH_KEY);
+sessionStorage.removeItem(AUTH_KEY, '1');
 const authed = () => sessionStorage.getItem(AUTH_KEY) === '1';
 
 /* ---------- Router hash ---------- */
 const routes = ['login','cover','perjalanan','penutup'];
+//function route(){
+ // let r = (location.hash || '#/').replace(/^#\/?/,'');
+  //if(!routes.includes(r)) r = 'cover';
+  //if(r !== 'login' && !authed()) r = 'login';
+  //if(r === 'login' && authed()) r = 'cover';
+  //document.body.classList.toggle('on-login', r === 'login');
+  //document.querySelectorAll('.view').forEach(v => v.classList.toggle('active', v.id === 'view-' + r));
+  //document.querySelectorAll('.nav-links a').forEach(a => a.classList.toggle('active', a.dataset.route === r));
+  //window.scrollTo({top:0});
+//}
 function route(){
-  let r = (location.hash || '#/').replace(/^#\/?/,'');
-  if(!routes.includes(r)) r = 'cover';
-  if(r !== 'login' && !authed()) r = 'login';
-  if(r === 'login' && authed()) r = 'cover';
+  let r = (location.hash || '').replace(/^#\/?/,'');
+  if(!authed()){
+    r = 'login';
+    if(location.hash !== '#/login') history.replaceState(null, '', '#/login');
+  } else if(!r || r === 'login' || !routes.includes(r)){
+    r = 'cover';
+  }
   document.body.classList.toggle('on-login', r === 'login');
   document.querySelectorAll('.view').forEach(v => v.classList.toggle('active', v.id === 'view-' + r));
   document.querySelectorAll('.nav-links a').forEach(a => a.classList.toggle('active', a.dataset.route === r));
   window.scrollTo({top:0});
 }
+  
 window.addEventListener('hashchange', route);
 
 /* ---------- Form login ---------- */
