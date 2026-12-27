@@ -459,11 +459,19 @@
 
 <script>
 /* ---------- Gerbang login ---------- */
-const AUTH_KEY = 'wisuda_authed';
-const NAME_KEY  = 'wisuda_visitor_name';
+//const AUTH_KEY = 'wisuda_authed';
+//const NAME_KEY  = 'wisuda_visitor_name';
 /* >>> Ubah kata sandi halaman di baris ini (bebas, mis. tanggal atau nama panggilan) <<< */
-const PASSWORD  = 'Riza';
-const authed = () => localStorage.getItem(AUTH_KEY) === '1';
+//const PASSWORD  = 'Riza';
+//const authed = () => localStorage.getItem(AUTH_KEY) === '1';
+/* ---------- Gerbang login (selalu minta login saat pertama buka) ---------- */
+const AUTH_KEY = 'wisuda_authed';
+const NAME_KEY = 'wisuda_visitor_name';
+const PASSWORD = 'Riza';
+
+// Reset status login setiap kali dokumen dimuat ulang
+sessionStorage.removeItem(AUTH_KEY);
+const authed = () => sessionStorage.getItem(AUTH_KEY) === '1';
 
 /* ---------- Router hash ---------- */
 const routes = ['login','cover','perjalanan','penutup'];
